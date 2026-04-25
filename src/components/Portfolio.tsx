@@ -46,7 +46,7 @@ export default function Portfolio() {
         {/* Gallery */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
           {filteredProjects.map((project) => (
-            <div key={project.id} className="fade-up group relative aspect-[4/5] rounded-[4px] overflow-hidden cursor-pointer">
+            <div key={project.id} className="fade-up group relative aspect-[4/5] rounded-[4px] overflow-hidden cursor-pointer will-change-all touch-scale">
               <img 
                 src={project.image} 
                 alt={project.title}

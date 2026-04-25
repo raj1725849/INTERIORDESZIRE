@@ -24,45 +24,130 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   useEffect(() => {
-    // Initial GSAP setup
-    const ctx = gsap.context(() => {
-      // Setup hero title animation (simulate SplitText since it's premium)
+    const mm = gsap.matchMedia();
+
+    mm.add({
+      // Desktop
+      isDesktop: "(min-width: 1024px)",
+      // Mobile & Tablet
+      isMobile: "(max-width: 1023px)"
+    }, (context) => {
+      const { isDesktop } = context.conditions as any;
+
+      // Hero title animation
       const titleLines = gsap.utils.toArray('.hero-title .block');
       gsap.from(titleLines, {
-        y: 40,
+        y: isDesktop ? 40 : 20,
         opacity: 0,
-        duration: 1.2,
+        duration: isDesktop ? 1.2 : 0.8,
         ease: "power3.out",
         stagger: 0.15,
-        delay: 0.2
+        delay: 0.2,
+        clearProps: "all"
       });
 
-      // Default fade-up for all sections
+      // Default fade-up for elements
       gsap.utils.toArray('.fade-up').forEach((elem: any) => {
         gsap.from(elem, {
-          y: 40,
+          y: isDesktop ? 40 : 20,
           opacity: 0,
-          duration: 0.9,
+          duration: isDesktop ? 0.9 : 0.6,
           ease: "power2.out",
           scrollTrigger: {
             trigger: elem,
-            start: "top 85%",
+            start: isDesktop ? "top 85%" : "top 92%",
+            toggleActions: "play none none none"
           }
         });
       });
 
-      const processLine = document.querySelector('.process-line');
-      if (processLine) {
-        gsap.to(processLine, {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#process",
-            start: "top 50%",
-            end: "bottom 80%",
-            scrub: true
+      // --- "What We Offer" Premium Spread-Up Card Animation ---
+      const servicesHeader = document.querySelector('.services-header');
+      const servicesGrid = document.querySelector('.services-grid');
+      const serviceCards = gsap.utils.toArray('.service-card');
+
+      if (servicesHeader) {
+        gsap.fromTo(servicesHeader, 
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1.2,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: servicesHeader,
+              start: isDesktop ? "top 85%" : "top 90%",
+            }
           }
-        });
+        );
+      }
+
+      if (servicesGrid && serviceCards.length) {
+        if (isDesktop) {
+          // Desktop: Elegant Spread Outward
+          serviceCards.forEach((card: any, i: number) => {
+            const col = i % 3;
+            // Left column starts slightly right, Right column starts slightly left
+            let startX = 0;
+            if (col === 0) startX = 40; 
+            if (col === 2) startX = -40;
+
+            gsap.fromTo(card, 
+              { 
+                y: 80, 
+                x: startX, 
+                opacity: 0, 
+                scale: 0.96 
+              },
+              {
+                y: 0,
+                x: 0,
+                opacity: 1,
+                scale: 1,
+                duration: 1.4,
+                delay: i * 0.1, // Stagger effect
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: servicesGrid,
+                  start: "top 75%",
+                }
+              }
+            );
+          });
+        } else {
+          // Mobile: Clean Vertical Sequence
+          gsap.fromTo(serviceCards, 
+            { y: 40, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.8,
+              stagger: 0.15,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: servicesGrid,
+                start: "top 85%",
+              }
+            }
+          );
+        }
+      }
+
+      // Process Line animation (Desktop Only)
+      if (isDesktop) {
+        const processLine = document.querySelector('.process-line');
+        if (processLine) {
+          gsap.to(processLine, {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#process",
+              start: "top 50%",
+              end: "bottom 80%",
+              scrub: true
+            }
+          });
+        }
       }
 
       // Process Steps Stagger Fade
@@ -71,18 +156,22 @@ export default function App() {
         gsap.to(processSteps, {
           opacity: 1,
           y: 0,
-          duration: 0.8,
-          stagger: 0.2,
+          duration: isDesktop ? 0.8 : 0.5,
+          stagger: 0.15,
           ease: "power2.out",
           scrollTrigger: {
             trigger: "#process",
-            start: "top 60%"
+            start: isDesktop ? "top 60%" : "top 80%"
           }
         });
       }
+
+      return () => {
+        // Cleanup logic if needed
+      };
     });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
   return (

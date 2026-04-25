@@ -60,5 +60,28 @@
   .signature-font {
     font-family: 'Dancing Script', cursive;
   }
+
+  /* Animation & Performance Utilities */
+  .will-change-transform {
+    will-change: transform;
+  }
+  .will-change-opacity {
+    will-change: opacity;
+  }
+  .will-change-all {
+    will-change: transform, opacity;
+  }
+
+  /* Mobile Touch Feedback */
+  @media (hover: none) {
+    .touch-scale:active {
+      transform: scale(0.97);
+      transition: transform 0.1s ease;
+    }
+    .touch-opacity:active {
+      opacity: 0.7;
+      transition: opacity 0.1s ease;
+    }
+  }
 }
 

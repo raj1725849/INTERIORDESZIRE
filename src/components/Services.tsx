@@ -38,18 +38,18 @@ export default function Services() {
   return (
     <section id="services" className="py-24 bg-cream">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="text-center mb-20 flex flex-col items-center">
+        <div className="services-header text-center mb-20 flex flex-col items-center opacity-0">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-muted mb-4">WHAT WE OFFER</p>
           <h2 className="font-serif text-[42px] md:text-[52px] text-charcoal leading-[1.1]">Our Interior Design Services</h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((svc, idx) => {
             const Icon = svc.icon;
             return (
               <div 
                 key={idx} 
-                className="fade-up group bg-white p-10 rounded-[6px] border border-taupe transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_12px_40px_rgba(0,0,0,0.07)] flex flex-col h-full items-start"
+                className="service-card group bg-white p-10 rounded-[6px] border border-taupe transition-all duration-300 hover:-translate-y-2 hover:border-gold hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] flex flex-col h-full items-start opacity-0 will-change-all touch-scale"
               >
                 <Icon strokeWidth={1} className="w-9 h-9 text-gold mb-8 transition-transform group-hover:scale-110" />
                 <h3 className="font-sans text-[16px] font-medium text-charcoal mb-4">{svc.title}</h3>

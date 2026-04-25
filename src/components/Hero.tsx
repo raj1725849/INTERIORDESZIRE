@@ -14,20 +14,20 @@ export default function Hero() {
           </p>
           
           <h1 className="hero-title text-white md:text-black font-serif text-[52px] lg:text-[84px] leading-[0.95] tracking-tight mb-8">
-            <span className="block">Design Spaces That</span>
-            <span className="block">Reflect Your</span>
-            <span className="block">Lifestyle<span className="text-gold">.</span></span>
+            <span className="block will-change-all">Design Spaces That</span>
+            <span className="block will-change-all">Reflect Your</span>
+            <span className="block will-change-all">Lifestyle<span className="text-gold">.</span></span>
           </h1>
           
           <p className="fade-up text-white/90 md:text-muted text-[17px] font-light leading-relaxed max-w-[420px] mb-10">
             Luxury interiors crafted with elegance, precision, and functionality — for modern homes and premium spaces.
           </p>
           
-          <div className="fade-up flex flex-col sm:flex-row items-start sm:items-center gap-6">
-            <button className="bg-gold text-white px-8 py-4 text-[12px] font-medium tracking-widest-plus uppercase transition-all duration-300 hover:bg-[#b8955c] gold-glow">
+          <div className="fade-up flex flex-col sm:flex-row items-start sm:items-center gap-6 will-change-all">
+            <button className="bg-gold text-white px-8 py-4 text-[12px] font-medium tracking-widest-plus uppercase transition-all duration-300 hover:bg-[#b8955c] gold-glow touch-scale">
               Book Free Consultation
             </button>
-            <button className="flex items-center text-white md:text-charcoal text-[12px] font-medium tracking-widest-plus uppercase hover:text-gold transition-colors group">
+            <button className="flex items-center text-white md:text-charcoal text-[12px] font-medium tracking-widest-plus uppercase hover:text-gold transition-colors group touch-opacity">
               View Projects 
               <ArrowRight className="ml-2 w-4 h-4 transition-transform group-hover:translate-x-2" />
             </button>

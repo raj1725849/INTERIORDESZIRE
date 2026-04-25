@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const stats = [
   { value: 100, suffix: '+', label: 'Projects Delivered' },
@@ -8,31 +10,41 @@ const stats = [
 ];
 
 export default function TrustStrip() {
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    if (scrollRef.current) observer.observe(scrollRef.current);
-    return () => observer.disconnect();
+    const ctx = gsap.context(() => {
+      const statElements = gsap.utils.toArray('.stat-value');
+      
+      statElements.forEach((el: any) => {
+        const target = parseInt(el.getAttribute('data-target') || '0');
+        
+        gsap.to(el, {
+          innerText: target,
+          duration: 2,
+          snap: { innerText: 1 },
+          scrollTrigger: {
+            trigger: el,
+            start: "top 90%",
+            toggleActions: "play none none none"
+          },
+          ease: "power2.out"
+        });
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section ref={scrollRef} className="w-full bg-cream border-t border-taupe py-12 px-6 lg:px-12">
+    <section ref={containerRef} className="w-full bg-cream border-t border-taupe py-12 px-6 lg:px-12">
       <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row justify-center items-center gap-8 md:gap-16">
         {stats.map((stat, i) => (
           <React.Fragment key={i}>
             <div className="flex flex-col items-center">
               <span className="font-serif text-4xl text-black mb-1">
-                {isVisible ? stat.value : 0}{stat.suffix}
+                <span className="stat-value" data-target={stat.value}>0</span>
+                {stat.suffix}
               </span>
               <span className="text-[10px] tracking-widest-plus uppercase text-muted">
                 {stat.label}

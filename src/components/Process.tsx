@@ -51,7 +51,7 @@ export default function Process() {
           <div className="absolute top-0 bottom-0 left-[15px] w-[1px] bg-white/10 z-0" />
           
           {steps.map((step, i) => (
-            <div key={i} className="fade-up relative z-10 pl-12">
+            <div key={i} className="fade-up relative z-10 pl-12 will-change-all">
               <div className="absolute left-[11px] top-[6px] w-[9px] h-[9px] rounded-full bg-gold" />
               <div className="relative mb-3">
                   <span className="font-serif text-[48px] text-gold font-light opacity-30 absolute -top-8 -left-2 select-none">
