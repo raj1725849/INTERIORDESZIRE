@@ -83,5 +83,111 @@
       transition: opacity 0.1s ease;
     }
   }
+
+  /* Masonry Grid Utilities */
+  .grid-editorial {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem;
+  }
+
+  .masonry-item-large {
+    grid-column: span 12;
+  }
+
+  @media (min-width: 768px) {
+    .masonry-item-large {
+      grid-column: span 7;
+    }
+    .masonry-item-small {
+      grid-column: span 5;
+    }
+    .masonry-item-offset {
+      margin-top: 4rem;
+    }
+  }
+
+  /* Scroll-Triggered Text Highlight */
+  .highlight-text-line {
+    opacity: 0.15;
+    transform: translateY(10px);
+    transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+    will-change: transform, opacity;
+  }
+
+  .highlight-text-line.active {
+    opacity: 1;
+    transform: translateY(0);
+    color: #2C2C2C; /* Charcoal */
+  }
+
+  /* Premium Card Effects */
+  .card-premium {
+    background: #fff;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px -15px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(201, 169, 110, 0.1);
+  }
+
+  .card-premium:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+    border-color: rgba(201, 169, 110, 0.3);
+  }
+
+  .glow-border {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .glow-border::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid transparent;
+    background: linear-gradient(120deg, transparent, rgba(201, 169, 110, 0.4), transparent) border-box;
+    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+  }
+
+  .glow-border:hover::after {
+    opacity: 1;
+  }
+
+  /* Mobile Active State for Service Cards */
+  .mobile-active .group-hover\:h-full,
+  .mobile-active.mobile-active .h-full {
+    height: 100% !important;
+  }
+
+  .mobile-active .group-hover\:opacity-100,
+  .mobile-active.mobile-active .opacity-100 {
+    opacity: 1 !important;
+  }
+
+  .mobile-active .group-hover\:mt-0,
+  .mobile-active.mobile-active .mt-0 {
+    margin-top: 0 !important;
+  }
+
+  .mobile-active .group-hover\:bg-gold,
+  .mobile-active.mobile-active .bg-gold {
+    background-color: var(--color-gold) !important;
+  }
+
+  .mobile-active .group-hover\:text-white,
+  .mobile-active.mobile-active .text-white {
+    color: #fff !important;
+  }
+
+  .mobile-active .group-hover\:-translate-y-4,
+  .mobile-active.mobile-active .-translate-y-4 {
+    transform: translateY(-1rem) !important;
+  }
 }
 

@@ -39,32 +39,37 @@ export default function WhyChooseUs() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
-          {/* Editorial Image */}
-          <div className="fade-up w-full h-[600px] rounded-[4px] overflow-hidden">
-            <img 
-              src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
-              alt="Interior designer working"
-              className="w-full h-full object-cover"
-            />
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-32 items-center">
+          {/* Editorial Image & Decorative Frame */}
+          <div className="relative">
+            <div className="fade-up w-full h-[650px] rounded-[4px] overflow-hidden relative z-10 shadow-2xl">
+              <img 
+                src="https://images.unsplash.com/photo-1534349762230-e0cadf78f5da?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" 
+                alt="Interior designer working"
+                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
+              />
+            </div>
+            <div className="absolute inset-0 border border-gold/20 -translate-x-8 -translate-y-8 z-0 rounded-[4px]" />
           </div>
 
           {/* Features List */}
           <div className="flex flex-col">
             {features.map((feature, idx) => (
-              <div key={idx} className="fade-up relative pt-8 pb-8">
-                {/* Thin gold horizontal rule */}
-                {idx === 0 ? (
-                  <div className="absolute top-0 left-0 right-0 h-[1px] bg-gold opacity-50" />
-                ) : (
-                  <div className="absolute top-0 left-0 w-24 h-[1px] bg-gold opacity-30" />
-                )}
+              <div key={idx} className="fade-up group relative py-10 transition-all duration-500">
+                {/* Horizontal Divider */}
+                <div className="absolute top-0 left-0 w-full h-[1px] bg-gold/10 group-hover:bg-gold/40 transition-colors duration-500" />
                 
-                <div className="flex gap-6">
-                  <span className="font-serif text-[13px] text-gold tracking-[0.1em] mt-1 shrink-0">{feature.num} —</span>
+                <div className="flex gap-8 items-start">
+                  <span className="font-serif text-[14px] text-gold/60 tracking-[0.2em] mt-1 shrink-0 group-hover:text-gold transition-colors">
+                    {feature.num}
+                  </span>
                   <div>
-                    <h3 className="font-sans text-[17px] font-medium text-charcoal mb-2">{feature.title}</h3>
-                    <p className="font-sans text-[14px] font-light text-muted leading-[1.8] max-w-md">{feature.desc}</p>
+                    <h3 className="font-serif text-[24px] text-charcoal mb-4 group-hover:text-gold transition-colors duration-500">
+                      {feature.title}
+                    </h3>
+                    <p className="font-sans text-[15px] font-light text-muted leading-[1.9] max-w-lg transition-colors duration-500 group-hover:text-charcoal">
+                      {feature.desc}
+                    </p>
                   </div>
                 </div>
               </div>

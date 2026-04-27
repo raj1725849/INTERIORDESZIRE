@@ -11,13 +11,18 @@ const steps = [
 
 export default function Process() {
   return (
-    <section id="process" className="py-24 bg-black overflow-hidden relative">
+    <section id="process" className="py-32 bg-black overflow-hidden relative">
       <div className="max-w-7xl mx-auto px-6">
-        <div className="mb-20">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-4">HOW WE WORK</p>
-          <h2 className="font-serif text-[42px] md:text-[52px] text-white leading-[1.1] max-w-2xl">
-            A Seamless Journey From Vision to Reality
-          </h2>
+        <div className="mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+          <div className="max-w-2xl">
+            <p className="fade-up text-[11px] font-medium uppercase tracking-[0.4em] text-gold mb-6">THE JOURNEY</p>
+            <h2 className="fade-up font-serif text-[48px] md:text-[64px] text-white leading-[1.05]">
+              From Concept to <span className="italic text-gold">Masterpiece</span>.
+            </h2>
+          </div>
+          <p className="fade-up text-white/50 text-[15px] max-w-xs font-light leading-relaxed">
+            A meticulously structured approach to ensuring your vision is executed with surgical precision.
+          </p>
         </div>
 
         {/* Desktop Horizontal Timeline */}

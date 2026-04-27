@@ -11,8 +11,8 @@ const faqs = [
     a: 'A 2–3 BHK typically takes 45–75 working days from design approval to handover. Larger projects are planned with detailed timelines shared upfront.',
   },
   {
-    q: 'Do you work outside Mumbai?',
-    a: 'Yes. We have executed projects across Pune, Bangalore, and Delhi. For outstation projects, we manage site visits and coordinate with local vendors under our supervision.',
+    q: 'Do you work outside Lucknow?',
+    a: 'Yes. We have executed projects across Delhi, Mumbai, Bangalore, and now Arjun Ganj. For outstation projects, we manage site visits and coordinate with local vendors under our supervision.',
   },
   {
     q: 'Can you match a specific design style I have in mind?',

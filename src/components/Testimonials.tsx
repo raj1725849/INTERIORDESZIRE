@@ -26,36 +26,48 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-24 bg-dark-bg overflow-hidden relative">
-      <div className="max-w-7xl mx-auto px-6 mb-16">
-        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-gold mb-4">CLIENT STORIES</p>
-        <h2 className="font-serif text-[42px] md:text-[52px] text-white leading-[1.1] max-w-2xl">
-          Words From The Homes We Have Transformed
-        </h2>
+    <section className="py-20 md:py-32 bg-[#0a0a0a] overflow-hidden relative">
+      <div className="max-w-7xl mx-auto px-6 mb-16 md:mb-20">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 text-center md:text-left items-center md:items-end">
+          <div className="max-w-2xl">
+            <p className="fade-up text-[10px] md:text-[11px] font-medium uppercase tracking-[0.4em] text-gold mb-6">CLIENT VOICES</p>
+            <h2 className="fade-up font-serif text-[36px] md:text-[64px] text-white leading-[1.05]">
+              Stories of <span className="italic text-gold">Refinement</span>.
+            </h2>
+          </div>
+          <p className="fade-up text-white/40 text-[14px] md:text-[15px] max-w-xs font-light leading-relaxed">
+            The most rewarding part of our craft is the legacy of comfort we leave behind.
+          </p>
+        </div>
       </div>
 
-      <div className="relative w-full overflow-x-auto snap-x snap-mandatory hide-scrollbars cursor-grab active:cursor-grabbing pb-12">
-        <div className="flex gap-6 w-max px-6 md:px-12">
+      <div className="relative w-full overflow-x-auto snap-x snap-mandatory hide-scrollbars cursor-grab active:cursor-grabbing pb-16 md:pb-20">
+        <div className="flex gap-6 md:gap-8 w-max px-6 md:px-12">
           {testimonials.map((t, idx) => (
             <div 
               key={idx} 
-              className="w-[85vw] md:w-[500px] snap-center shrink-0 bg-white/[0.04] border border-gold/20 rounded-[8px] p-10 relative group hover:border-gold/40 transition-colors"
+              className="fade-up w-[85vw] md:w-[550px] snap-center shrink-0 bg-white/[0.02] border border-white/5 rounded-[4px] p-8 md:p-12 relative group md:hover:border-gold/30 transition-all duration-700"
             >
-              <span className="font-serif text-[120px] text-gold opacity-15 absolute -top-8 left-6 leading-none select-none">
+              <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gold/20 to-transparent opacity-0 md:group-hover:opacity-100 transition-opacity duration-700" />
+              
+              <span className="font-serif text-[100px] md:text-[160px] text-gold opacity-10 absolute -top-10 md:-top-16 left-4 md:left-6 leading-none select-none">
                 "
               </span>
-              <p className="font-serif text-[22px] text-white font-light line-clamp-4 italic leading-[1.7] mb-8 relative z-10">
+              
+              <p className="font-serif text-[20px] md:text-[28px] text-white font-light italic leading-relaxed mb-10 md:mb-12 relative z-10">
                 {t.quote}
               </p>
               
-              <div className="mt-auto">
-                <div className="flex text-gold mb-3">
+              <div className="mt-auto flex items-center justify-between">
+                <div>
+                  <h4 className="font-sans text-[12px] md:text-[13px] text-gold uppercase tracking-[0.2em] mb-1 md:mb-2">{t.name}</h4>
+                  <p className="font-sans text-[10px] md:text-[11px] text-white/30 uppercase tracking-widest">{t.project}</p>
+                </div>
+                <div className="flex text-gold/40">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={14} fill="currentColor" className="mr-1" />
+                    <Star key={i} size={10} fill="currentColor" className="mr-1" />
                   ))}
                 </div>
-                <h4 className="font-sans text-[13px] text-gold uppercase tracking-[0.15em] mb-1">{t.name}</h4>
-                <p className="font-sans text-[12px] text-white/40">{t.project}</p>
               </div>
             </div>
           ))}

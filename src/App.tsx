@@ -15,7 +15,7 @@ import WhyChooseUs from './components/WhyChooseUs';
 import Services from './components/Services';
 import Process from './components/Process';
 import Testimonials from './components/Testimonials';
-import FounderStory from './components/FounderStory';
+import About from './components/FounderStory';
 import FAQ from './components/FAQ';
 import FinalCTA from './components/FinalCTA';
 import Footer from './components/Footer';
@@ -166,6 +166,38 @@ export default function App() {
         });
       }
 
+      // --- Scroll-Triggered Text Highlighting (About Section) ---
+      const highlightLines = gsap.utils.toArray('.highlight-text-line');
+      highlightLines.forEach((line: any) => {
+        gsap.to(line, {
+          scrollTrigger: {
+            trigger: line,
+            start: isDesktop ? "top 80%" : "top 85%",
+            end: isDesktop ? "top 40%" : "top 50%",
+            toggleClass: "active",
+            scrub: true,
+          }
+        });
+      });
+
+      // --- Section Heading Reveal ---
+      const headings = gsap.utils.toArray('h2.fade-up');
+      headings.forEach((heading: any) => {
+        gsap.fromTo(heading, 
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: heading,
+              start: "top 90%",
+            }
+          }
+        );
+      });
+
       return () => {
         // Cleanup logic if needed
       };
@@ -184,10 +216,11 @@ export default function App() {
       <Services />
       <Process />
       <Testimonials />
-      <FounderStory />
+      <About />
       <FAQ />
       <FinalCTA />
       <Footer />
     </div>
   );
 }
+

@@ -23,7 +23,7 @@ export default function Navbar() {
       >
         <div className="max-w-[1440px] w-full mx-auto px-6 lg:px-12 flex items-center justify-between text-charcoal">
           <div className="font-serif text-2xl tracking-wider uppercase text-black">
-            Corbel Interior
+            INTERIODEZIRE
           </div>
           
           <div className="hidden md:flex items-center space-x-10">
